@@ -5,9 +5,9 @@ This module is a code that expands and holds data by hooking whenever a query oc
 import typing
 
 import inspect
+import sysconfig
 import time
 from contextlib import ContextDecorator, ExitStack
-from distutils.sysconfig import get_python_lib
 
 from django.db import connection
 from django.db.backends.dummy.base import DatabaseWrapper
@@ -94,7 +94,7 @@ class native_query_capture(ContextDecorator):
         Returns:
             Returns the result of the exit for the basic operation of `connection.execute_wrapper`.
         """
-        python_library_directory = get_python_lib()
+        python_library_directory = sysconfig.get_path("purelib")
         called_by = [
             stack
             for stack in inspect.stack()
