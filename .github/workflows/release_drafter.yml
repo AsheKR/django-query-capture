@@ -10,13 +10,13 @@ jobs:
   update_release_draft:
     strategy:
       matrix:
-        python-version: ["3.9"]
-    runs-on: ubuntu-latest
+        python-version: ["3.12"]
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
 
@@ -31,7 +31,7 @@ jobs:
       - name: Get current poetry version
         id: get-current-poetry-version
         run: |
-           echo ::set-output name=POETRY_VERSION::$(bash -o pipefail -c "poetry version | awk '{ print \$2 }'")
+           echo "POETRY_VERSION=$(bash -o pipefail -c "poetry version | awk '{ print \$2 }'")" >> "$GITHUB_OUTPUT"
 
       - name: Update poetry version
         run: |
